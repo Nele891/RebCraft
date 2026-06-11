@@ -1,0 +1,909 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #0f2a18, #050a05);
+    color: #d6ffd6;
+    overflow: hidden;
+
+}
+
+/* GLOBAL SMOOTH */
+button, .card, .nav, .shopCard, .donate-btn {
+    transition: 0.25s ease;
+}
+
+/* DARK OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0,0,0,0.3), #050a05);
+    z-index: -1;
+}
+
+/* BACKGROUND LOGO */
+#bgLogoWrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+#bgLogo {
+    width: 110vw;
+    height: 110vh;
+    object-fit: contain; /* ili cover */
+    opacity: 0.08;
+    transform-origin: center;
+}  
+
+@keyframes spinLogo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+#bgLogo.spin {
+    animation: spinLogo 0.8s linear;
+}
+
+/* AUTH */
+.auth {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #0f2a18, #050a05);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.box {
+    background: rgba(11, 18, 11, 0.85);
+    border: 1px solid #1f3a25;
+    padding: 25px;
+    border-radius: 12px;
+
+    width: 100%;
+    max-width: 340px;
+
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 12px;
+    border-radius: 6px;
+    border: 1px solid #1f3a25;
+    background: #0b120b;
+    color: #d6ffd6;
+}
+
+.box input,
+.box textarea {
+    margin-bottom: 10px;
+}
+
+input:focus {
+    border-color: #3cff7a;
+    box-shadow: 0 0 8px rgba(60, 255, 122, 0.3);
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #1f3a25;
+    background: #0b120b;
+    color: #d6ffd6;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+/* LINKS */
+.link {
+    color: #9aa9a0;
+    cursor: pointer;
+}
+
+.link:hover {
+    color: #3cff7a;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    height: 100vh;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: linear-gradient(180deg, #0b120b, #070d07);
+    border-right: 1px solid #1f3a25;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(1px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* LOGO */
+.logo {
+    color: #3cff7a;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-bottom: 1px solid #1f3a25;
+}
+
+/* NAV */
+.nav {
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.nav:hover {
+    background: rgba(60, 255, 122, 0.08);
+}
+
+/* STAFF */
+.staffOnly {
+    color: #ffcc00;
+}
+
+.staffOnly:hover {
+    background: rgba(255, 204, 0, 0.08);
+    border-left: 3px solid #ffcc00;
+}
+
+/* LOGOUT */
+.logout {
+    margin-top: auto;
+    color: #ff4d4d;
+    cursor: pointer;
+    padding: 10px;
+    border-top: 1px solid #1a2a1a;
+    border-radius: 6px;
+}
+
+.logout:hover {
+    background: rgba(255, 0, 0, 0.1);
+    padding-left: 14px;
+}
+
+/* WINDOWS */
+.windows {
+    flex: 1;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+/* WINDOW */
+.window {
+    width: 100%;
+    max-width: 700px;
+    display: none;
+}
+
+.window.active {
+    display: block;
+}
+
+/* GLASS EFFECT */
+.box, .card, .panel {
+    backdrop-filter: blur(10px);
+}
+
+/* DONATION SHIFT */
+.donationWindow {
+    transform: translateX(-25px);
+}
+
+/* CARD */
+.card {
+    background: rgba(11, 18, 11, 0.85);
+    border: 1px solid #1f3a25;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.card:hover {
+    border-color: #3cff7a;
+    transform: translateY(-2px);
+}
+
+/* RIGHT PANEL */
+.right {
+    width: 220px;
+    background: #0b120b;
+    border-left: 1px solid #1f3a25;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(1px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.panel {
+    border: 1px solid #1f3a25;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.panel h3 {
+    color: #3cff7a;
+}
+
+/* USERS */
+#userList {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.userItem {
+    background: #0b120b;
+    border: 1px solid #1f3a25;
+    padding: 10px;
+    margin-top: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.userItem:hover {
+    border-color: #3cff7a;
+    background: rgba(60, 255, 122, 0.05);
+}
+
+/* BUTTONS */
+button {
+    background: #1f3a25;
+    color: white;
+    border: 1px solid #3cff7a;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #2fdc6b;
+    color: #000;
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(60, 255, 122, 0.4);
+}
+
+/* DONATE BUTTON */
+
+.donate-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(60, 255, 122, 0.3);
+}
+
+/* SMOOTH SCROLL */
+html {
+    scroll-behavior: smooth;
+}
+
+/* TOPIC WINDOW (Kako uci / Pravila) */
+#topic {
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 12px;
+
+    background: rgba(11, 18, 11, 0.6);
+    border: 1px solid #1f3a25;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 25px rgba(0, 255, 100, 0.05);
+}
+
+/* CONTENT UNUTAR TOPICA */
+#content {
+    max-height: 65vh;
+    overflow-y: auto;
+    padding-right: 8px;
+    margin-top: 10px;
+
+    line-height: 1.6;
+}
+
+/* SCROLLBAR STYLING (da izgleda modernije) */
+#topic::-webkit-scrollbar,
+#content::-webkit-scrollbar {
+    width: 6px;
+}
+
+#topic::-webkit-scrollbar-thumb,
+#content::-webkit-scrollbar-thumb {
+    background: #3cff7a;
+    border-radius: 10px;
+}
+
+#topic::-webkit-scrollbar-track,
+#content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* SHOP LAYOUT */
+.shop {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.shopCard {
+    width: 210px;
+    background: rgba(11, 18, 11, 0.85);
+    border: 1px solid #1f3a25;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+}
+
+.shopCard:hover {
+    animation-play-state: paused;
+    transform: translateY(-6px) scale(1.02);
+}
+
+/* PRICE */
+.price {
+    color: #3cff7a;
+    font-weight: bold;
+}
+
+/* LIST */
+.shopCard ul {
+    list-style: none;
+    padding: 0;
+    font-size: 13px;
+    opacity: 0.85;
+    margin: 10px 0;
+}
+
+.shopCard ul li {
+    margin: 5px 0;
+}
+
+/* BUTTON */
+.donate-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: rgba(60, 255, 122, 0.1);
+    border: 1px solid #3cff7a;
+    border-radius: 8px;
+    color: #3cff7a;
+    text-decoration: none;
+}
+
+/* MOST POPULAR CARD */
+.popular {
+    border: 1px solid #ffcc00;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.15);
+}
+
+/* BADGE */
+.badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffcc00;
+    color: #000;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* FLOAT ANIMATION (mali “life” efekat) */
+@keyframes floatCard {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0px); }
+}
+
+.shopCard {
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.shopCard:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    pointer-events: none;
+    display: none; /* 👈 BITNO: default je sakriven */
+}
+
+.modal.show {
+    display: flex; /* 👈 prikazuje se samo kad ima "show" */
+    pointer-events: all;
+    justify-content: center;
+    align-items: center;
+}
+
+.modalBox {
+    width: 320px;
+    background: rgba(11, 18, 11, 0.95);
+    border: 1px solid #1f3a25;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,255,122,0.15);
+}
+
+.paymentOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.payBtn {
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.payBtn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.paypal {
+    background: #003087;
+    color: white;
+}
+
+.stripe {
+    background: #635bff;
+    color: white;
+}
+
+.closeBtn {
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid #3cff7a;
+    color: #3cff7a;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 99999;
+
+    opacity: 0;
+    transition: 0.25s ease;
+
+    color: white;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+    background: rgba(0, 150, 60, 0.95);
+    border: 1px solid #3cff7a;
+}
+
+.toast.error {
+    background: rgba(180, 30, 30, 0.95);
+    border: 1px solid #ff4d4d;
+}
+
+#accInfo,
+#accInfo:hover {
+    cursor: default;
+    transform: none;
+    border-color: #1f3a25;
+}
+
+.ticketItem {
+    background: rgba(11, 18, 11, 0.85);
+    border: 1px solid #1f3a25;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.ticketActions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.btnAccept {
+    background: #22c55e;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btnReject {
+    background: #ef4444;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btnDelete {
+    background: #444;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+.status.pending {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+    border: 1px solid #ffc107;
+}
+
+.status.accepted {
+    background: rgba(40, 167, 69, 0.15);
+    color: #3cff7a;
+    border: 1px solid #3cff7a;
+}
+
+.status.rejected {
+    background: rgba(220, 53, 69, 0.15);
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+}
+
+.status.unknown {
+    background: rgba(108, 117, 125, 0.15);
+    color: #ccc;
+    border: 1px solid #666;
+}
+
+.card.pending {
+    border-left: 3px solid #ffc107;
+}
+
+.card.accepted {
+    border-left: 3px solid #3cff7a;
+}
+
+.card.rejected {
+    border-left: 3px solid #ff4d4d;
+}
+
+#replyList {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+#replyMessage {
+    margin-top: 10px;
+}
+
+/* 🌿 REBCraft SCROLLBAR (GLOBAL) */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3cff7a;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(60, 255, 122, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2fdc6b;
+}
+
+.profileAvatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #0b120b;
+    border: 2px solid #3cff7a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.roleBadge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 5px;
+    border: 1px solid #3cff7a;
+    color: #3cff7a;
+}
+
+.warnBadge {
+    color: #ffcc00;
+}
+
+.dangerBadge {
+    color: #ff4d4d;
+}
+
+#userGrid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+/* user card */
+.userCard {
+    background: #1e1e1e;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.userCard:hover {
+    transform: scale(1.05);
+    background: #2a2a2a;
+}
+
+/* avatar */
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin: 0 auto 5px auto;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    font-weight: bold;
+}
+
+.roleBtn {
+    margin-top: 5px;
+    background: #2b2b2b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.roleBtn:hover {
+    background: #444;
+    transform: scale(1.1);
+}
+
+/* avatar slika */
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* fallback slovo */
+.avatar span {
+    color: white;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* MOBILNI UREDJAJI */
+
+@media (max-width: 1100px) {
+    .dashboard {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .windows {
+        justify-content: center;
+        padding-bottom: 20px;
+    }
+
+    .right {
+        width: 100%;
+        order: 3;
+        border-left: none;
+        border-top: 1px solid #1f3a25;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid #1f3a25;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(8px);
+    }
+
+    .nav {
+        font-size: 13px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .auth {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+    }
+
+    .box {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .sidebar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav {
+        width: 90%;
+        text-align: center;
+    }
+
+    .windows {
+        padding: 10px;
+    }
+
+    .window {
+        max-width: 100%;
+    }
+
+    .shop {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .shopCard {
+        width: 90%;
+    }
+
+    .right {
+        display: none; /* hide online panel on mobile */
+    }
+
+    #bgLogo {
+        width: 200vw;
+        height: 200vh;
+        opacity: 0.05;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .logo img {
+        width: 120px;
+    }
+
+    .nav {
+        font-size: 12px;
+    }
+
+    .card {
+        font-size: 14px;
+    }
+
+    .shopCard {
+        padding: 12px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+/*---- Kraj mobilnog ----*/

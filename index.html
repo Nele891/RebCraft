@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>REBCraft</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 🔥 FAVICON (LOGO U TABU) -->
+    <link rel="icon" href="images/favicon.ico">
+
+    <script src="permissions.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<!-- 🔊 SOUND KAD STIGNE NOVI TIKET -->
+<audio id="ticketSound" src="assets/sounds/tick.mp3" preload="auto"></audio>
+
+<!-- 💳 PAYMENT MODAL -->
+<div id="paymentModal" class="modal hidden">
+    <div class="modalBox">
+
+        <h2>💰 Izaberi način plaćanja</h2>
+        <p>PayPal ili Stripe</p>
+
+        <div class="paymentOptions">
+
+            <a id="paypalLink" href="#" target="_blank" class="payBtn paypal">
+                💳 PayPal
+            </a>
+
+            <a id="stripeLink" href="#" target="_blank" class="payBtn stripe">
+                🏦 Stripe
+            </a>
+
+        </div>
+
+        <button onclick="closeModal()" class="closeBtn">Zatvori</button>
+
+    </div>
+</div>
+
+<!-- 🔥 BACKGROUND LOGO -->
+<div id="bgLogoWrapper">
+    <img src="images/background.WEBP" id="bgLogo">
+</div>
+
+<!-- AUTH -->
+<div id="auth" class="auth">
+
+    <div class="box" id="loginBox">
+        <h2>REBCraft Login</h2>
+
+        <input id="loginUser" placeholder="Username">
+        <input id="loginPass" type="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+        <button onclick="showRegister()">Register</button>
+
+        <p class="link" onclick="showForgot()">Forgot password?</p>
+    </div>
+
+    <div class="box hidden" id="registerBox">
+        <h2>Create Account</h2>
+
+        <input id="regUser" placeholder="Username">
+        <input id="regPass" type="password" placeholder="Password">
+
+        <button onclick="register()">Create</button>
+        <button onclick="showLogin()">Back</button>
+    </div>
+
+    <div class="box hidden" id="forgotScreen">
+        <h2>Reset Password</h2>
+
+        <input id="forgotUser" placeholder="Username">
+        <input id="newPass" type="password" placeholder="New password">
+        <input id="confirmPass" type="password" placeholder="Confirm password">
+
+        <button onclick="resetPassword()">Change Password</button>
+        <button onclick="showLogin()">Back</button>
+    </div>
+
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard hidden">
+
+    <!-- SIDEBAR Leva strana-->
+    <div class="sidebar">
+
+        <div class="logo">
+            <img src="images/logo.WEBP">
+        </div>
+
+        <div class="nav" onclick="openWindow('forum')">📌 Forum</div>
+        <div class="nav" onclick="openWindow('server')">🟢 Server</div>
+        <div class="nav" onclick="openWindow('staff')">👑 Staff</div>
+        <div class="nav" onclick="openWindow('tickets')">🎫 Tickets</div>
+        <div class="nav" onclick="openWindow('users')">👥 Users</div>
+        <div class="nav" onclick="openWindow('account')">👤 Account</div>
+        <div class="nav" onclick="openWindow('donations')">💰 Donacije</div>
+
+        <div class="logout" onclick="logout()">🚪 Logout</div>
+
+    </div>
+
+    <!-- WINDOWS sredina -->
+    <div class="windows">
+
+        <div id="forum" class="window active">
+            <h2>📌 Forum</h2>
+
+            <div class="card" onclick="openTopic('Kako uci na server', joinGuideText)">
+                🔥 Kako uci na server?
+            </div>
+
+            <div class="card" onclick="openTopic('Pravila servera', rulesText)">
+                🛡 Pravila servera
+            </div>
+
+            <div class="card" onclick="openDiscord()">
+                💬 Discord Server
+            </div>
+        </div>
+
+        <div id="topic" class="window">
+            <h2 id="title"></h2>
+            <div class="card" id="content"></div>
+            <button onclick="openWindow('forum')">⬅ Back</button>
+        </div>
+
+        <div id="server" class="window">
+            <h2>🟢 Server Info</h2>
+            <div class="card" onclick="copyServerIP()">
+                IP: 185.195.237.241:25006
+            </div>
+        </div>
+
+        <div id="staff" class="window">
+            <h2>👑 Staff</h2>
+            <div class="card">Owner: Bokisha & NeLe</div>
+            <div class="card">Developer: Mirko</div>
+        </div>
+
+        <div id="userProfile" class="window">
+            <h2>👤 User Profile</h2>
+            <div class="card" id="profileCard"></div>
+            <button onclick="openWindow('users')">⬅ Back</button>
+        </div>
+
+        <div id="users" class="window">
+            <h2>👥 Users</h2>
+            <div id="userList"></div>
+        </div>
+
+        <!-- 🎫 TICKETS -->
+        <div id="tickets" class="window">
+
+            <h2>🎫 Support Tickets</h2>
+
+            <div class="card" onclick="openTicketType('player')">🚨 Prijava igrača</div>
+            <div class="card" onclick="openTicketType('bug')">🐞 Prijava buga</div>
+            <div class="card" onclick="openTicketType('unban')">🔓 Zahtev za unban</div>
+            <div class="card" onclick="openTicketType('account')">👤 Pomoć oko naloga</div>
+
+            <div id="ticketList"></div>
+        </div>
+
+        <div id="ticketCreate" class="window">
+
+            <h2 id="ticketTitle">Ticket</h2>
+
+            <input id="ticketSubject" placeholder="Naslov prijave">
+
+            <textarea id="ticketMessage" placeholder="Detaljno opiši problem..." rows="8"></textarea>
+
+            <button onclick="createTicket()">📩 Pošalji Ticket</button>
+            <button onclick="openWindow('tickets')">⬅ Back</button>
+
+        </div>
+
+        <div id="ticketReplies" class="window">
+
+            <h2>💬 Ticket Replies</h2>
+
+            <div id="replyList"></div>
+
+            <textarea id="replyMessage" placeholder="Napiši odgovor..." rows="4"></textarea>
+
+            <button id="sendReplyBtn" onclick="sendReply()">
+                Pošalji odgovor
+            </button>
+
+            <button onclick="openWindow('tickets')">
+                ⬅ Nazad
+            </button>
+
+        </div>
+        <div id="replyDenied" style="display:none;">
+            🚫 Nemate dozvolu za reply
+        </div>
+
+        <div id="account" class="window">
+            <h2>👤 Account</h2>
+            <div class="card" id="accInfo"></div>
+
+            <button onclick="openSettings()">⚙️</button>
+        </div>
+
+        <div id="donations" class="window donationWindow">
+
+            <h2>💰 Donator Shop</h2>
+
+            <div class="shop">
+
+                <div class="shopCard">
+                    <h3>🥉 Bronze</h3>
+                    <p class="price">1€</p>
+                    <ul>
+                        <li>VIP</li>
+                        <li>Donator rank</li>
+                        <li>1000$ in-game</li>
+                    </ul>
+                    <a href="#" class="donate-btn" onclick="openPayment(event, 'bronze')">
+                        Doniraj
+                    </a>
+                </div>
+
+                <div class="shopCard popular">
+                    <h3>🥈 Silver</h3>
+                    <p class="price">5€</p>
+                    <ul>
+                        <li>VIP2</li>
+                        <li>Priority join</li>
+                        <li>5000$ in-game</li>
+                    </ul>
+                    <a href="#" class="donate-btn" onclick="openPayment(event, 'silver')">
+                        Doniraj
+                    </a>
+                </div>
+
+                <div class="shopCard">
+                    <h3>🥇 Gold</h3>
+                    <p class="price">10€</p>
+                    <ul>
+                        <li>VIP3</li>
+                        <li>Priority join</li>
+                        <li>10000$ in-game</li>
+                    </ul>
+                    <a href="#" class="donate-btn" onclick="openPayment(event, 'gold')">
+                        Doniraj
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR desna strana-->
+    <div class="right">
+        <div class="panel">
+            <h3>🟢 Online</h3>
+            <div id="statusText"></div>
+            <div id="onlineList"></div>
+        </div>
+    </div>
+
+</div>
+<div id="toast" class="toast"></div>
+
+
+<div id="settingsModal" class="modal hidden">
+
+    <div class="modalBox">
+
+        <h2>⚙️ Settings</h2>
+
+        <p>Upload avatar</p>
+
+        <input type="file" id="avatarFile" accept="image/*" style="display:none">
+
+        <br><br>
+
+        <button onclick="saveAvatar()">💾 Save</button>
+        <button onclick="closeSettings()">❌ Close</button>
+
+    </div>
+
+</div>
+
+<div id="roleModal" class="modal hidden">
+    <div class="modalBox">
+
+        <h2>👑 Izaberi rolu</h2>
+
+        <div class="paymentOptions">
+
+            <button onclick="selectRole('Vlasnik')">👑 Vlasnik</button>
+            <button onclick="selectRole('Admin')">🛡 Admin</button>
+            <button onclick="selectRole('Developer')">💻 Developer</button>
+            <button onclick="selectRole('Member')">👤 Member</button>
+
+        </div>
+
+        <button onclick="closeRoleModal()" class="closeBtn">Zatvori</button>
+
+    </div>
+</div>
+
+</body>
+</html>
